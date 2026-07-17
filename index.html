@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI YouTube Creator Toolkit</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="logo-icon">▶</span>
+                <h2>Creator<span>AI</span></h2>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-target="title-generator">
+                    <span class="btn-icon">💡</span> Title Generator
+                </button>
+                <button class="nav-btn" data-target="description-generator">
+                    <span class="btn-icon">📝</span> Description Gen
+                </button>
+                <button class="nav-btn" data-target="tags-generator">
+                    <span class="btn-icon">🏷️</span> Tags Generator
+                </button>
+                <button class="nav-btn" data-target="script-generator">
+                    <span class="btn-icon">🎬</span> Script Generator
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <p>AI YouTube Toolkit v1.0</p>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="tool-title">AI Title Generator</h1>
+                <p id="tool-description">Create attention-grabbing, SEO-optimized titles for your videos.</p>
+            </header>
+
+            <div class="workspace-grid">
+                <!-- Inputs Section -->
+                <section class="input-panel card">
+                    <!-- Tool 1: Title Generator Form -->
+                    <form id="title-form" class="tool-form active-form">
+                        <div class="form-group">
+                            <label for="title-topic">What is your video about?</label>
+                            <input type="text" id="title-topic" placeholder="e.g., Coding a portfolio website from scratch" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="title-keywords">Target Keywords (comma separated)</label>
+                            <input type="text" id="title-keywords" placeholder="e.g., HTML, CSS, Portfolio, Web Design">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label for="title-tone">Tone of Voice</label>
+                                <select id="title-tone">
+                                    <option value="clickbait">Curiosity / High CTR</option>
+                                    <option value="educational">Informative & Professional</option>
+                                    <option value="dramatic">Dramatic / Narrative</option>
+                                    <option value="minimalist">Clean & Simple</option>
+                                </select>
+                            </div>
+                            <div class="form-group half">
+                                <label for="title-audience">Target Audience</label>
+                                <input type="text" id="title-audience" placeholder="e.g., Beginners">
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn">Generate Titles</button>
+                    </form>
+
+                    <!-- Tool 2: Description Generator Form -->
+                    <form id="description-form" class="tool-form">
+                        <div class="form-group">
+                            <label for="desc-topic">Video Topic / Summary</label>
+                            <textarea id="desc-topic" rows="3" placeholder="Explain what happens in the video..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="desc-keywords">Keywords to Include</label>
+                            <input type="text" id="desc-keywords" placeholder="e.g., tutorial, step by step, guide">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label for="desc-cta">Primary Call To Action</label>
+                                <select id="desc-cta">
+                                    <option value="subscribe">Subscribe to Channel</option>
+                                    <option value="link">Visit a Link/Website</option>
+                                    <option value="comment">Comment Below</option>
+                                </select>
+                            </div>
+                            <div class="form-group half">
+                                <label for="desc-links">Custom Link (Optional)</label>
+                                <input type="url" id="desc-links" placeholder="https://...">
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn">Generate Description</button>
+                    </form>
+
+                    <!-- Tool 3: Tags Generator Form -->
+                    <form id="tags-form" class="tool-form">
+                        <div class="form-group">
+                            <label for="tags-topic">Video Title or Main Topic</label>
+                            <input type="text" id="tags-topic" placeholder="e.g., Top 10 productivity apps for 2024" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tags-category">Content Category</label>
+                            <select id="tags-category">
+                                <option value="tech">Technology & Software</option>
+                                <option value="education">Education & Tutorials</option>
+                                <option value="lifestyle">Vlog & Lifestyle</option>
+                                <option value="gaming">Gaming</option>
+                                <option value="finance">Finance & Business</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="submit-btn">Generate Tags</button>
+                    </form>
+
+                    <!-- Tool 4: Script Generator Form -->
+                    <form id="script-form" class="tool-form">
+                        <div class="form-group">
+                            <label for="script-topic">Script Concept / Angle</label>
+                            <input type="text" id="script-topic" placeholder="e.g., Why learning SQL is still important in 2024" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label for="script-duration">Target Duration</label>
+                                <select id="script-duration">
+                                    <option value="short">Short (30-60s Outline)</option>
+                                    <option value="medium">Medium (3-5 mins Outline)</option>
+                                    <option value="long">Long (8-10 mins Outline)</option>
+                                </select>
+                            </div>
+                            <div class="form-group half">
+                                <label for="script-pacing">Pacing Style</label>
+                                <select id="script-pacing">
+                                    <option value="fast">Fast & Punchy</option>
+                                    <option value="educational">Steady & Instructive</option>
+                                    <option value="conversational">Casual & Story-driven</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn">Generate Script Draft</button>
+                    </form>
+                </section>
+
+                <!-- Outputs Section -->
+                <section class="output-panel card">
+                    <div class="panel-header">
+                        <h3>Generated Results</h3>
+                        <button id="copy-btn" class="copy-btn" disabled>Copy All</button>
+                    </div>
+                    <div class="output-wrapper">
+                        <!-- Loader element -->
+                        <div id="loader" class="loader-container hidden">
+                            <div class="spinner"></div>
+                            <p>Analyzing context and writing output...</p>
+                        </div>
+                        
+                        <!-- Output Content Area -->
+                        <div id="output-content" class="output-placeholder">
+                            Your generated results will appear here. Select a tool, fill in the parameters, and click Generate.
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
